@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sayang! ❤️</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffe4e1, #ffb6c1);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Musik Kontrol Melayang */
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255, 20, 147, 0.8);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 30px;
+            cursor: pointer;
+            z-index: 100;
+            font-weight: bold;
+            font-size: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: 0.3s;
+        }
+        .music-control:hover {
+            transform: scale(1.05);
+            background: rgba(199, 21, 133, 0.9);
+        }
+
+        /* Container Utama Slider */
+        .slider-wrapper {
+            width: 90%;
+            max-width: 450px;
+            height: 550px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            border: 2px solid #ff69b4;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(5px);
+        }
+
+        /* Track Container untuk Efek Slide Geser */
+        .slider-track {
+            display: flex;
+            width: 500%; /* Total 5 Slide */
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* Desain Setiap Slide */
+        .slide {
+            width: 20%; /* Membagi rata 5 slide */
+            height: 100%;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        h1 {
+            color: #ff1493;
+            margin-bottom: 15px;
+            font-size: 24px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+        p {
+            color: #444;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        /* Foto Pacar Frame */
+        .foto-frame {
+            width: 200px;
+            height: 250px;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 4px solid #fff;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            margin-bottom: 20px;
+            background: #eee;
+        }
+        .foto-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Animasi Bunga */
+        .flower-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 120px;
+            margin-bottom: 20px;
+        }
+        .flower {
+            position: relative;
+            animation: float 3s ease-in-out infinite;
+        }
+        .mid {
+            width: 40px;
+            height: 40px;
+            background: #ffd700;
+            border-radius: 50%;
+            position: relative;
+            z-index: 2;
+        }
+        .petal {
+            position: absolute;
+            background: #ff69b4;
+            border-radius: 50% 50% 0 50%;
+            width: 35px;
+            height: 35px;
+            top: 2px;
+            left: 2px;
+            transform-origin: 0% 0%;
+        }
+        .petal:nth-child(2) { transform: rotate(72deg); }
+        .petal:nth-child(3) { transform: rotate(144deg); }
+        .petal:nth-child(4) { transform: rotate(216deg); }
+        .petal:nth-child(5) { transform: rotate(288deg); }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .gombalan {
+            font-style: italic;
+            font-weight: bold;
+            color: #d11141;
+            background: #fff0f5;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 5px solid #ff69b4;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        /* Tombol Navigasi Bawah */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            margin-top: auto;
+        }
+        .btn-nav {
+            background: #ff1493;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-nav:hover {
+            background: #c71585;
+        }
+        .btn-nav:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        /* Form Balasan */
+        textarea {
+            width: 100%;
+            height: 80px;
+            padding: 10px;
+            border: 2px solid #ffb6c1;
+            border-radius: 10px;
+            resize: none;
+            outline: none;
+            font-family: inherit;
+            margin-bottom: 15px;
+        }
+        textarea:focus {
+            border-color: #ff1493;
+        }
+        .btn-kirim {
+            background: #25d366;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.3s;
+        }
+        .btn-kirim:hover {
+            background: #128c7e;
+        }
+    </style>
+</head>
+<body onclick="mulaiMusikPertama()">
+
+    <!-- Fitur Musik Latar Belakang (Ganti URL untuk ganti lagu) -->
+    <audio id="bgMusic" loop>
+        <source src="kuecoklat.mp3.mpeg" type="audio/mp3">
+    </audio>
+    <div class="music-control" id="musicBtn" onclick="toggleMusic(event)">🎵 Putar Musik</div>
+
+    <div class="slider-wrapper">
+        <div class="slider-track" id="sliderTrack">
+            
+            <!-- SLIDE 1: Pembuka -->
+            <div class="slide">
+                <h1>✨ Hai Cantik! ✨</h1>
+                <div class="foto-frame">
+                    <!-- GANTI DENGAN LINK FOTO PACARMU DI SINI (FOTO 1) -->
+                    <img src="foto1.jpg.jpeg" alt="Foto Pacar 1">
+                </div>
+                <p>Hari ini ada hari yang sangat spesial... Coba tebak hari apa? Geser ke kanan ya untuk cari tahu! 🥰</p>
+                <div class="nav-buttons">
+                    <div></div> <!-- Spacing kosong -->
+                    <button class="btn-nav" onclick="nextSlide()">Lanjut 👉</button>
+                </div>
+            </div>
+
+            <!-- SLIDE 2: Ucapan Selamat -->
+            <div class="slide">
+                <h1>🎉 Happy Birthday! 🎉</h1>
+                <div class="foto-frame">
+                    <!-- GANTI DENGAN LINK FOTO PACARMU DI SINI (FOTO 2) -->
+                    <img src="foto2.jpg.jpeg" alt="Foto Pacar 2">
+                </div>
+                <p>Selamat ulang tahun buat orang paling favorit aku di dunia! Semoga kamu panjang umur, sehat selalu, makin dewasa, dan tetap jadi pelengkap kebahagiaan aku ya.</p>
+                <div class="nav-buttons">
+                    <button class="btn-nav" onclick="prevSlide()">👈 Balik</button>
+                    <button class="btn-nav" onclick="nextSlide()">Lanjut 👉</button>
+                </div>
+            </div>
+
+            <!-- SLIDE 3: Bunga & Gombalan -->
+            <div class="slide">
+                <h1>🌸 Spesial Untukmu 🌸</h1>
+                <div class="flower-box">
+                    <div class="flower">
+                        <div class="mid"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                    </div>
+                </div>
+                <div class="gombalan">
+                    "Bunga di atas sengaja aku rakit lewat coding biar dia mekar terus dan gak layu. Sama kaya rasa sayang aku ke kamu, gak bakal layu dimakan waktu!"
+                </div>
+                <div class="nav-buttons">
+                    <button class="btn-nav" onclick="prevSlide()">👈 Balik</button>
+                    <button class="btn-nav" onclick="nextSlide()">Lanjut 👉</button>
+                </div>
+            </div>
+
+            <!-- SLIDE 4: Harapan Foto 3 & 4 -->
+            <div class="slide">
+                <h1>📸 Semesta Senyummu 📸</h1>
+                <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                    <div class="foto-frame" style="width: 100px; height: 140px;">
+                        <!-- GANTI DENGAN LINK FOTO PACARMU DI SINI (FOTO 3) -->
+                        <img src="foto3.jpg.jpeg" alt="Foto Pacar 3">
+                    </div>
+                    <div class="foto-frame" style="width: 100px; height: 140px;">
+                        <!-- GANTI DENGAN LINK FOTO PACARMU DI SINI (FOTO 4) -->
+                        <img src="foto4.jpg.jpeg" alt="Foto Pacar 4">
+                    </div>
+                </div>
+                <p>Makasih ya udah lahir ke bumi dan jadi pacar terbaik buat aku. Apapun tantangan di usia barumu ini, inget ya kalau aku bakal selalu ada di samping kamu.</p>
+                <div class="nav-buttons">
+                    <button class="btn-nav" onclick="prevSlide()">👈 Balik</button>
+                    <button class="btn-nav" onclick="nextSlide()">Lanjut 👉</button>
+                </div>
+            </div>
+
+            <!-- SLIDE 5: Kirim Balasan -->
+            <div class="slide">
+                <h1>💌 Kasih Balasan 💌</h1>
+                <p>Sebelum keluar dari halaman ini, tulis tanggapan atau perasaan kamu setelah dapet kejutan kecil ini dong~</p>
+                
+                <textarea id="pesanBalasan" placeholder="Tulis jawaban atau harapan kamu di sini ya sayang..."></textarea>
+                <button class="btn-kirim" onclick="kirimWA()">Kirim Balasan ke WhatsApp 📲</button>
+                
+                <div class="nav-buttons" style="margin-top: 15px;">
+                    <button class="btn-nav" onclick="prevSlide()">👈 Balik</button>
+                    <div></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const totalSlides = 5;
+        const track = document.getElementById('sliderTrack');
+        const music = document.getElementById('bgMusic');
+        const musicBtn = document.getElementById('musicBtn');
+        let musicStarted = false;
+
+        // Fungsi menggeser Slide
+        function updateSlide() {
+            track.style.transform = `translateX(-${currentSlide * 20}%)`;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateSlide();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlide();
+            }
+        }
+
+        // Fitur Pemutar Musik Otomatis Saat Klik Pertama Layar (Karena aturan browser terbaru)
+        function mulaiMusikPertama() {
+            if (!musicStarted) {
+                music.play().then(() => {
+                    musicBtn.innerHTML = "⏸️ Jeda Musik";
+                    musicStarted = true;
+                }).catch(err => console.log("Musik belum diizinkan berputar"));
+            }
+        }
+
+        // Tombol Musik On/Off Manual
+        function toggleMusic(event) {
+            event.stopPropagation(); // Biar tidak bentrok dengan klik body
+            if (music.paused) {
+                music.play();
+                musicBtn.innerHTML = "⏸️ Jeda Musik";
+                musicStarted = true;
+            } else {
+                music.pause();
+                musicBtn.innerHTML = "🎵 Putar Musik";
+            }
+        }
+
+        // Fitur Kirim ke WhatsApp
+        function kirimWA() {
+            // !!! ATUR NOMOR WHATSAPP KAMU DI SINI !!!
+            // Format wajib kode negara 62 di depan (Jangan pakai 0 dan jangan pakai +)
+            const nomorTarget = "6282218137636"; 
+
+            const isiPesan = document.getElementById("pesanBalasan").value;
+            
+            if (isiPesan.trim() === "") {
+                alert("Tulis pesan balesan kamu dulu dong sayang~");
+                return;
+            }
+
+            const teksFormat = `Hai Sayang! Makasih banyak ucapan ultah gesernya 💖.\n\nBalasan aku: "${isiPesan}"`;
+            const urlWhatsApp = `https://api.whatsapp.com/send?phone=${nomorTarget}&text=${encodeURIComponent(teksFormat)}`;
+            
+            window.open(urlWhatsApp, '_blank');
+        }
+    </script>
+</body>
+</html>  
